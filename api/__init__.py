@@ -6,15 +6,13 @@ from .main import auth_bp
 
 def create_app(config_name):
     app = Flask(__name__)
-    app.config.from_object(CONFIGS["testing"])
+    app.config.from_object(CONFIGS[config_name])
     
 
     if not app.config["JWT_SECRET"]:
         raise RuntimeError("JWT_SECRET is missing. Check your .env file.")
 
-    print(f"Active config: {app.config['ENV_NAME']}")
-    print(f"JWT_SECRET at startup: {app.config['JWT_SECRET']}")
-
+  
     db.init_app(app)
     migrate.init_app(app, db)
 
